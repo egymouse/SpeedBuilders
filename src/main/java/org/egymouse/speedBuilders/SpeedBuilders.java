@@ -116,13 +116,13 @@ public final class SpeedBuilders extends JavaPlugin {
                 Location playerBuildLocation = GameLoop.offset(location, offset);
                 Location playerBlockLocation = player.getLocation().toBlockLocation();
 
-                int minX = playerBuildLocation.getBlockX() - 4;
+                int minX = playerBuildLocation.getBlockX() - 5;  //更新成17x17的大平台范围
                 int minY = playerBuildLocation.getBlockY() - 1;
-                int minZ = playerBuildLocation.getBlockZ() - 4;
+                int minZ = playerBuildLocation.getBlockZ() - 5;
 
-                int maxX = minX + 15;
+                int maxX = minX + 16;
                 int maxY = minY + 12;  //布吉岛从第一格跳到第8格，也就是跳7格，站5方块上（第6格）跳跳到第13格被拉回，所以最大y也就是12  //+GameLoop.STEP;
-                int maxZ = minZ + 15;
+                int maxZ = minZ + 16;
 
                 int x = playerBlockLocation.getBlockX();
                 int y = playerBlockLocation.getBlockY();

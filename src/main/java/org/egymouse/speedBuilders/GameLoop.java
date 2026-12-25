@@ -34,7 +34,7 @@ public class GameLoop {
     public static World OVERWORLD = Bukkit.getWorld("world");
     public static int TO_CENTER = 3;
     public static int currentRound = 0;
-    public static int timeForBuilding = 600;
+    public static int timeForBuilding = 1200;  //1200才对
 
     public static boolean killAll = false;
     public static boolean slowestDies = false;
@@ -80,7 +80,7 @@ public class GameLoop {
     public static BukkitTask gameLoopTask;
 
     public static int DISPLAY_TIME = 300; //15*20 = 300
-    public static int BUILD_TIME = 1200;
+    public static int BUILD_TIME = 1200;  //1200
     public static int JUDGE_TIME = 100;
 
     public static void gameLoop() {
@@ -121,10 +121,11 @@ public class GameLoop {
                 if (currentPhase == GamePhase.DISPLAY) {
 
                     currentRound ++;
-                    if (currentRound != 1) {
-                        timeForBuilding -= 40;
-                    }
+//                    if (currentRound != 1) {
+//                        timeForBuilding -= 40;
+//                    }
                     generateNewBuild();
+                    Bukkit.broadcastMessage(ChatColor.GOLD + "第" + currentRound + "轮");
                     Bukkit.broadcastMessage(ChatColor.AQUA + "建筑名:" + currentBuildName);
 
                     BlockEdit.pasteBuildStructure(DISPLAY_LOCATION, currentBuildStructure);
@@ -546,6 +547,7 @@ public class GameLoop {
             location.add(buildLocation);
 
             Block worldBlock = location.getBlock();
+            BlockState worldBlockState = worldBlock.getState();
             if (!GameLoop.isBlockSame(blockState, worldBlock.getState())) {
                 return false;
             }
